@@ -1,0 +1,3 @@
+- fazer deploy no amplify em ambiente de preview com comando da CLI
+- explicar o que está acontecendo por baixo dos panos
+- abrir url de preview no navegador

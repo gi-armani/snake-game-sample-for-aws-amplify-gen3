@@ -1,0 +1,3 @@
+- Considerações de custo
+- aws amplifygen3 app delete 
+- Outros cleanups recomendados (para esse workshop, os participantes estarão usando suas máquinas pessoais, então não é necessario fazer clean up de credenciais e senhas, mas podemos fazer observação sobre isso)

@@ -1,0 +1,4 @@
+- fazer deploy no amplify em ambiente de produção com comando da CLI
+- explicar o que está acontecendo por baixo dos panos
+- criar usuário para ambiente de produção
+- abrir url de produção no navegador
