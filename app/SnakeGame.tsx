@@ -19,7 +19,19 @@ const BEST_KEY = "snake-best-score";
 type Point = { x: number; y: number };
 type Segment = Point & { color: string };
 
-export default function SnakeGame() {
+type SnakeGameProps = {
+  /** Called once when a game ends, with the final score. */
+  onGameOver?: (score: number) => void;
+};
+
+export default function SnakeGame({ onGameOver }: SnakeGameProps) {
+  // Keep the latest callback in a ref so a new function from the parent
+  // doesn't restart the game loop.
+  const onGameOverRef = useRef(onGameOver);
+  useEffect(() => {
+    onGameOverRef.current = onGameOver;
+  }, [onGameOver]);
+
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const [score, setScore] = useState(0);
@@ -143,6 +155,7 @@ export default function SnakeGame() {
         // ignore storage errors
       }
     }
+    onGameOverRef.current?.(scoreRef.current);
   }, [stopLoop]);
 
   const step = useCallback(() => {
@@ -223,6 +236,12 @@ export default function SnakeGame() {
     draw();
 
     const onKey = (e: KeyboardEvent) => {
+      // Let people type in form fields (for example a player name) without
+      // moving the snake or restarting the game.
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName))) {
+        return;
+      }
       const k = e.key.toLowerCase();
       if (
         ["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(

@@ -126,6 +126,11 @@ canvas {
   display: block;
 }
 
+/* Empty until the workshop adds the leaderboard. */
+.leaderboard:empty {
+  display: none;
+}
+
 .overlay {
   position: absolute;
   inset: 0;

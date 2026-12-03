@@ -1,4 +1,4 @@
-import SnakeGame from "./SnakeGame";
+import Game from "./Game";
 
 export default function Home() {
   return (
@@ -12,7 +12,7 @@ export default function Home() {
         <p className="label">AWS Amplify workshop</p>
       </header>
       <h1>Snake</h1>
-      <SnakeGame />
+      <Game />
       <p className="hint">Arrow keys or WASD to move · Space to start</p>
     </main>
   );

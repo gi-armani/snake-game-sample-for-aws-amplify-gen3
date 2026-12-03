@@ -26,7 +26,8 @@ Open http://localhost:3000.
 | File | What it does |
 |------|--------------|
 | `app/page.tsx` | Page layout and title |
-| `app/SnakeGame.tsx` | The game (canvas, loop, controls) |
+| `app/Game.tsx` | Workshop hook: `handleGameOver(score)` and the space for the leaderboard |
+| `app/SnakeGame.tsx` | The game (canvas, loop, controls). Calls `onGameOver(score)` when a game ends |
 | `app/theme.ts` | Game colors (snake head, apple colors) |
 | `app/globals.css` | Page styles and fonts |
 
